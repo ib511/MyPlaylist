@@ -29,7 +29,7 @@ public class SongActivity extends AppCompatActivity {
         TextView tvArtist = findViewById(R.id.tvSongArtist);
         tvSong.setText(song);
         tvArtist.setText(artist);
-        // lskhdsdddddddddddd
+
 
 
         Button btnBack = findViewById(R.id.btnBack);

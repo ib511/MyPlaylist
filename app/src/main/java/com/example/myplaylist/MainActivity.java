@@ -4,6 +4,8 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ListView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -12,8 +14,12 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import java.time.Instant;
+import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity {
+
+    ArrayList<Song> songs = new ArrayList<>();
+    ListView lvSongs;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,10 +37,22 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 Intent intent =new Intent(MainActivity.this, SongActivity.class);
-                intent.putExtra("title", "the baying of the hounds");
-                intent.putExtra("artist", "opeth");
+                intent.putExtra("title", "miramare");
+                intent.putExtra("artist", "big big train");
                 startActivity(intent);
             }
         });
+
+
+
+
+    }
+    void loadSongs() {
+        songs.add(new Song("monnlapse vertigo", "opeth", "prog death", 540));
+        songs.add(new Song("marigold", "periphery", "djent", 459));
+        songs.add(new Song("return to hanger", "megadeth", "thrash", 266));
+        songs.add(new Song("graves", "caligulas horse", "prog djent", 912));
+        songs.add(new Song("unbrakeable", "sounddairy", "prog Pop rock", 375));
+        songs.add(new Song("simon magus", "The tea club", "prog rock", 382));
     }
 }
