@@ -3,6 +3,8 @@ package com.example.myplaylist;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ListView;
 import android.widget.Toast;
@@ -43,16 +45,35 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        lvSongs = findViewById(R.id.lvSongs);
+        loadSongs();
 
+        SongAdapter adapter = new SongAdapter(this, songs);
+        lvSongs.setAdapter(adapter);
+
+        lvSongs.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                Song song = songs.get(position);
+                Toast.makeText(MainActivity.this, "Selected: " + song.getTitle(), Toast.LENGTH_SHORT).show();
+            }
+        });
 
 
     }
     void loadSongs() {
-        songs.add(new Song("monnlapse vertigo", "opeth", "prog death", 540));
+        songs.add(new Song("moonlapse vertigo", "opeth", "prog death", 540));
         songs.add(new Song("marigold", "periphery", "djent", 459));
         songs.add(new Song("return to hanger", "megadeth", "thrash", 266));
         songs.add(new Song("graves", "caligulas horse", "prog djent", 912));
         songs.add(new Song("unbrakeable", "sounddairy", "prog Pop rock", 375));
         songs.add(new Song("simon magus", "The tea club", "prog rock", 382));
+        songs.add(new Song("end of the earth", "the dear hunter", "Prog Rock", 379));
+        songs.add(new Song("creature", "The tea club", "Prog Rock", 1662));
+        songs.add(new Song("black", "pearl jam", "graunge", 300));
+        songs.add(new Song("animal bar", "red hot chilli peppers", "Rock", 390));
+        songs.add(new Song("burden", "opeth", "prog rock", 431));
+        songs.add(new Song("mr god", "periphery", "djent", 200));
+
     }
 }
