@@ -7,6 +7,7 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ListView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -23,6 +24,7 @@ public class MainActivity extends AppCompatActivity {
     ArrayList<Song> songs = new ArrayList<>();
     ListView lvSongs;
 
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -34,16 +36,6 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        Button btnOpen = findViewById(R.id.btnOpen);
-        btnOpen.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent =new Intent(MainActivity.this, SongActivity.class);
-                intent.putExtra("title", "miramare");
-                intent.putExtra("artist", "big big train");
-                startActivity(intent);
-            }
-        });
 
         lvSongs = findViewById(R.id.lvSongs);
         loadSongs();
@@ -55,7 +47,12 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
                 Song song = songs.get(position);
-                Toast.makeText(MainActivity.this, "Selected: " + song.getTitle(), Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(MainActivity.this, SongActivity.class);
+                intent.putExtra("title", song.getTitle());
+                intent.putExtra("artist", song.getArtist());
+                intent.putExtra("genre", song.getGenre());
+                intent.putExtra("duration", song.getDurationText());
+                startActivity(intent);
             }
         });
 
@@ -74,6 +71,17 @@ public class MainActivity extends AppCompatActivity {
         songs.add(new Song("animal bar", "red hot chilli peppers", "Rock", 390));
         songs.add(new Song("burden", "opeth", "prog rock", 431));
         songs.add(new Song("mr god", "periphery", "djent", 200));
+        
+        int sum = 0;
+        for (int i = 0; i < songs.size(); i++) {
+            sum += songs.get(i).getSeconds();
+        }
 
+        int totalMin = sum / 60;
+        int totalSec = sum % 60;
+        String Dsum = totalMin + ":" + totalSec;
+
+        TextView tvSummary = findViewById(R.id.tvSummary);
+        tvSummary.setText("Song Count: " + songs.size() + " Total Duration: " + Dsum);
     }
 }
